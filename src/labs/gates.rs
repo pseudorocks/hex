@@ -337,6 +337,12 @@ pub(crate) fn history_stats_strip_enabled_under(
         && Feature::HistoryStats.enabled_under(settings, policy)
 }
 
+/// Labs › Fix words from History: History's entry text can be selected, and
+/// the selection added to the vocabulary (read as the detail draws).
+pub(crate) fn fix_words_from_history_enabled(settings: &AppSettings) -> bool {
+    Feature::FixWordsFromHistory.enabled_under(settings, crate::policy::Policy::current())
+}
+
 /// The menu bar's Copy Recent Dictation submenu (macOS; read each time the
 /// menu opens).
 #[cfg_attr(not(target_os = "macos"), allow(dead_code))]

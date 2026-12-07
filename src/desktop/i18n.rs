@@ -61,6 +61,7 @@ mod unified_capture;
 mod voice_isolation;
 mod voice_remote;
 mod window_refresh;
+mod word_fix;
 
 pub(crate) use clock::{clock_time, twelve_hour_clock};
 
@@ -768,6 +769,7 @@ mod tests {
         include_str!("../rune_ui/history/heatmap.rs"),
         include_str!("../rune_ui/history/stats.rs"),
         include_str!("../rune_ui/history/selection.rs"),
+        include_str!("../rune_ui/history/word_fix.rs"),
         include_str!("../rune_ui/hud_lab.rs"),
         include_str!("../rune_ui/labs.rs"),
         include_str!("../rune_ui/labs/group.rs"),

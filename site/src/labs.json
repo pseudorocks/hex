@@ -745,6 +745,19 @@
       "title": "Copy dictation audio"
     },
     {
+      "added": "2026-12-07",
+      "group": "history",
+      "groupTitle": "History",
+      "id": "fix-words-from-history",
+      "oses": [
+        "macos",
+        "windows",
+        "linux"
+      ],
+      "summary": "Select a misheard word in a History entry and add its spelling to Vocabulary.",
+      "title": "Fix words from History"
+    },
+    {
       "added": "2026-11-16",
       "group": "dictation",
       "groupTitle": "Dictation",

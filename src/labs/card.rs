@@ -75,6 +75,7 @@ impl Feature {
             Self::CopyCaptureZip => "Copy a capture as one file",
             Self::YoloMode => "YOLO mode",
             Self::CopyDictationAudio => "Copy dictation audio",
+            Self::FixWordsFromHistory => "Fix words from History",
             Self::StopPhrase => "Stop phrase",
             Self::HoldThroughKeys => "Hold through other keys",
             Self::ModesEditor => "Modes editor",
@@ -314,6 +315,9 @@ impl Feature {
             }
             Self::CopyDictationAudio => {
                 "Copy a kept dictation's audio as a file from History, the menu bar, or the tray. Needs Keep recordings."
+            }
+            Self::FixWordsFromHistory => {
+                "Select a misheard word in a History entry and add its spelling to Vocabulary."
             }
             Self::StopPhrase => {
                 "Say a phrase to finish a hands-free dictation. The phrase isn't added to the text."

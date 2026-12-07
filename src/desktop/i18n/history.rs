@@ -36,4 +36,11 @@ pub(super) const TRANSLATIONS: &[(&str, [&str; 6])] = &[
     ("Past year", ["Ostatni rok", "过去一年", "過去1年", "Letztes Jahr", "Último año", "Останній рік"]),
     ("Dictations by hour: busiest at {hour}", ["Dyktowania według godziny: najwięcej o {hour}", "按小时听写：最多在 {hour}", "時間帯別の音声入力: 最も多いのは {hour}", "Diktate nach Stunde: am meisten um {hour}", "Dictados por hora: más a las {hour}", "Диктування за годиною: найбільше о {hour}"]),
     ("Dictations per day over the past year: {total} in total", ["Dyktowania na dzień w ostatnim roku: łącznie {total}", "过去一年每天的听写：共 {total}", "過去1年の1日あたりの音声入力: 合計 {total}", "Diktate pro Tag im letzten Jahr: insgesamt {total}", "Dictados por día durante el último año: {total} en total", "Диктування на день за останній рік: усього {total}"]),
+    ("Add to vocabulary", ["Dodaj do słownictwa", "添加到词汇表", "語彙に追加", "Zum Vokabular", "Añadir al vocabulario", "Додати до словника"]),
+    ("Added to vocabulary", ["Dodano do słownictwa", "已添加到词汇表", "語彙に追加しました", "Zum Vokabular hinzugefügt", "Añadido al vocabulario", "Додано до словника"]),
+    ("Type the correct spelling", ["Wpisz poprawną pisownię", "请输入正确的拼写", "正しい綴りを入力してください", "Richtige Schreibweise eingeben", "Escribe la ortografía correcta", "Введіть правильне написання"]),
+    ("Use at most {} characters", ["Użyj najwyżej {} znaków", "最多使用 {} 个字符", "{}文字以内にしてください", "Höchstens {} Zeichen verwenden", "Usa como máximo {} caracteres", "Не більше {} символів"]),
+    ("The vocabulary is full", ["Słownictwo jest pełne", "词汇表已满", "語彙がいっぱいです", "Das Vokabular ist voll", "El vocabulario está lleno", "Словник заповнений"]),
+    ("Already in the vocabulary", ["Już jest w słownictwie", "已在词汇表中", "すでに語彙にあります", "Schon im Vokabular", "Ya está en el vocabulario", "Уже є у словнику"]),
+    ("Couldn't add to the vocabulary: {}", ["Nie udało się dodać do słownictwa: {}", "无法添加到词汇表：{}", "語彙に追加できませんでした: {}", "Konnte nicht zum Vokabular hinzugefügt werden: {}", "No se pudo añadir al vocabulario: {}", "Не вдалося додати до словника: {}"]),
 ];

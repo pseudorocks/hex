@@ -28,6 +28,7 @@ mod selection;
 mod stats;
 #[cfg(all(target_os = "macos", hex_capture))]
 pub(super) mod unified;
+mod word_fix;
 
 pub(super) use self::audio::AudioCopy;
 use self::audio::copy_audio;
@@ -65,6 +66,8 @@ pub(super) struct HistoryPane {
     /// Every selected entry, when several are, and the Delete confirmation
     /// while the card shows one.
     pub(super) selection: selection::Selection,
+    /// Words selected in the shown entry's text, waiting for their spelling.
+    pub(super) word_fix: word_fix::WordFix,
     /// Labs › Keep recordings: the installed models Transcribe again
     /// offers, read when its menu opens.
     models: Vec<(TranscriptionModelId, std::borrow::Cow<'static, str>)>,
@@ -994,13 +997,16 @@ fn detail(ui: &Ui, p: Paint, layer: &mut Vec<El>) -> El {
         facts.push((tr("Speech model"), model, None));
     }
     facts.push((tr("Latency"), latency, Some(timings)));
-    let mut body = col().key("detail-body").gap(20.0).child(
-        text(entry.final_text.clone())
-            .key("final")
-            .font(p.k.ty.body)
-            .color(p.text())
-            .wrap(),
-    );
+    let fix_words = word_fix::enabled(ui);
+    let mut body = word_fix::watch_selection(col().key("detail-body").gap(20.0), fix_words, id)
+        .child(
+            text(entry.final_text.clone())
+                .key("final")
+                .font(p.k.ty.body)
+                .color(p.text())
+                .wrap()
+                .selectable(fix_words),
+        );
     if entry.raw_text.trim() != entry.final_text.trim() {
         body = body.child(
             col()
@@ -1012,7 +1018,8 @@ fn detail(ui: &Ui, p: Paint, layer: &mut Vec<El>) -> El {
                         .key("value")
                         .font(p.k.ty.body)
                         .color(p.muted())
-                        .wrap(),
+                        .wrap()
+                        .selectable(fix_words),
                 ),
         );
     }
@@ -1070,6 +1077,7 @@ fn detail(ui: &Ui, p: Paint, layer: &mut Vec<El>) -> El {
             actions,
         ))
         .children(confirm)
+        .children(word_fix::bar(ui, p, id))
         .child(ld::card_scroll(p, "detail-scroll", body))
 }
 

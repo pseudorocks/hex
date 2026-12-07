@@ -219,6 +219,9 @@ pub struct LabsSettings {
     /// A kept recording may be copied from History and the menu bar or tray
     /// as a file on the clipboard; it stores no audio itself.
     pub copy_dictation_audio: bool,
+    /// Selecting words in a History entry's text offers to add the right
+    /// spelling to the vocabulary.
+    pub fix_words_from_history: bool,
     pub hide_menu_bar_icon: bool,
     /// A Caps Lock press starts and stops dictation, and its light follows
     /// Hex's recording and processing (macOS).
@@ -631,6 +634,7 @@ impl Default for LabsSettings {
             microphone_key: false,
             keep_recordings: false,
             copy_dictation_audio: false,
+            fix_words_from_history: false,
             hide_menu_bar_icon: false,
             caps_lock_dictation: false,
             caps_lock_light: CapsLockLight::Steady,

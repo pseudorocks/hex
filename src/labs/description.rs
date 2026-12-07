@@ -204,6 +204,9 @@ impl Feature {
             Self::CopyDictationAudio => {
                 "History entries with a kept recording gain Copy audio, and the menu bar or tray gains Copy last dictation audio: one file on the clipboard, ready to attach. Needs Keep recordings, and copies the kept audio without storing any itself"
             }
+            Self::FixWordsFromHistory => {
+                "Select a misheard word in a History entry's text, type how it should be spelled, and Hex adds it to Vocabulary with the selection as a misheard spelling. The entry's saved text stays as it was"
+            }
             Self::StopPhrase => {
                 "Say a phrase at the end of a hands-free dictation to finish it; the phrase never reaches the pasted text"
             }

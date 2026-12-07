@@ -897,6 +897,7 @@ fn rows(ui: &Ui) -> Vec<Row> {
     rows.push(row(Feature::HistoryStatsStrip, None));
     rows.push(row(Feature::KeepRecordings, None));
     rows.push(row(Feature::CopyDictationAudio, None));
+    rows.push(row(Feature::FixWordsFromHistory, None));
     // The picker is a Mac gesture and History; elsewhere neither exists.
     if caps.os == super::platform::Os::Macos {
         rows.push(row(Feature::PasteLastPicker, None));
@@ -1117,6 +1118,7 @@ fn row_key(lab: Lab) -> &'static str {
         Feature::MicrophoneKeyAlone => "lab-microphone-key",
         Feature::KeepRecordings => "lab-keep-recordings",
         Feature::CopyDictationAudio => "lab-copy-dictation-audio",
+        Feature::FixWordsFromHistory => "lab-fix-words-from-history",
         Feature::PasteLastPicker => "lab-paste-last-picker",
         Feature::Appearance => "lab-appearance",
         Feature::HideMenuBarIcon => "lab-hide-menu-bar-icon",

@@ -621,6 +621,11 @@ pub(super) const KEYS: &[Key] = &[
         "Labs: History entries with a kept recording offer Copy audio, and the menu bar or tray offers Copy last dictation audio; copies the kept WAV as a file and stores no audio itself, so it needs Labs: keep recordings",
     ),
     key(
+        "labs.fix_words_from_history",
+        Kind::Bool,
+        "Labs: select a misheard word in a History entry's text and add its spelling to the vocabulary, with the selection as a misheard spelling; changes nothing else, and off the entry's text can't be selected",
+    ),
+    key(
         "labs.history_stats",
         Kind::Bool,
         "Labs: a summary of retained dictations at the top of History, with a year-long heatmap and all-time totals from a daily rollup in usage.json (counts only, no text or app names) kept beyond History's retention. While off, the rollup is never written or read; hex history stats prints it too",
